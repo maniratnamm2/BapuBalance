@@ -1,6 +1,9 @@
 import { useMemo } from 'react';
 import { TransactionProvider, useTransactions } from './context/TransactionContext';
+import { AuthProvider } from './context/AuthContext';
+import { useAuth } from './hooks/useAuth';
 import Header from './components/Header';
+import AuthPage from './pages/AuthPage';
 import MetricCard from './components/MetricCard';
 import TransactionForm from './components/forms/TransactionForm';
 import SubscriptionForm from './components/forms/SubscriptionForm';
@@ -9,10 +12,11 @@ import MonthlyBarChart from './components/charts/MonthlyBarChart';
 import AssetsAreaChart from './components/charts/AssetsAreaChart';
 import SubscriptionList from './components/SubscriptionList';
 import TransactionList from './components/TransactionList';
-import { Wallet, TrendingUp, TrendingDown, PiggyBank, AlertTriangle } from 'lucide-react';
+import { Wallet, TrendingUp, TrendingDown, PiggyBank, AlertTriangle, Loader2 } from 'lucide-react';
 
 const Dashboard = () => {
   const { transactions, subscriptions } = useTransactions();
+  const { currentUser, loading } = useAuth();
 
   const metrics = useMemo(() => {
     const now = new Date();
@@ -58,6 +62,18 @@ const Dashboard = () => {
       upcomingRenewals: upcomingRenewals.length
     };
   }, [transactions, subscriptions]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#1a0f2e] flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-marigold animate-spin" />
+      </div>
+    );
+  }
+
+  if (!currentUser) {
+    return <AuthPage />;
+  }
 
   return (
     <div className="antialiased min-h-screen flex flex-col selection:bg-marigold selection:text-slate-900 relative overflow-x-hidden text-slate-100 font-sans">
@@ -178,9 +194,11 @@ const Dashboard = () => {
 
 function App() {
   return (
-    <TransactionProvider>
-      <Dashboard />
-    </TransactionProvider>
+    <AuthProvider>
+      <TransactionProvider>
+        <Dashboard />
+      </TransactionProvider>
+    </AuthProvider>
   );
 }
 
