@@ -95,7 +95,10 @@ const MonthlyBarChart: React.FC = () => {
                             border: '1px solid rgba(255, 183, 77, 0.3)'
                         }}
                         labelStyle={{ color: '#FFB84D', fontWeight: 'bold' }}
-                        formatter={(value: number) => [`₹${value.toLocaleString()}`, '']}
+                        formatter={(value: any) => [
+                            `₹${Number(value || 0).toLocaleString()}`,
+                            ''
+                        ]}
                     />
                     <Legend
                         wrapperStyle={{ paddingTop: '10px' }}
