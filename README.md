@@ -3,7 +3,7 @@
 BapuBalance is a modern, premium financial management dashboard designed with a warm, welcoming **Indian Desi** aesthetic. It helps you track your income, expenses, subscriptions, and long-term asset growth with elegance and ease.
 
 Project Preview
-![Uploading image.png…]()
+<img width="1440" height="821" alt="image" src="https://github.com/user-attachments/assets/36832c77-aa75-42e2-af80-283a4093096c" />
 <img width="1470" height="682" alt="image" src="https://github.com/user-attachments/assets/6f12fdec-46a4-4dae-930c-d6e675f2ecb1" />
 <img width="1456" height="831" alt="image" src="https://github.com/user-attachments/assets/1569adf9-b517-47d7-ba7c-6959804c8de6" />
 <img width="1400" height="426" alt="image" src="https://github.com/user-attachments/assets/29d0aef7-714e-4fa3-b2a4-1587f47bccc2" />
