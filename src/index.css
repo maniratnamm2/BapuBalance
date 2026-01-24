@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: 'Poppins', 'sans-serif';
+  --font-display: 'Hind', 'Poppins', 'sans-serif';
+
+  /* Warm Indian-inspired color palette */
+  --color-bg: #1a0f2e;
+  /* Deep purple-blue night sky */
+  --color-card: rgba(255, 183, 77, 0.08);
+  /* Warm amber glow */
+
+  /* Vibrant Indian colors */
+  --color-saffron: #FF9933;
+  --color-marigold: #FFB84D;
+  --color-peacock: #0088B2;
+  --color-peacock-dark: #006994;
+  --color-emerald: #138808;
+  --color-sunset: #FF6B35;
+  --color-ruby: #D91E48;
+  --color-gold: #FFD700;
+
+  /* Accent colors for components */
+  --color-accent-green: #22c55e;
+  --color-accent-red: #ff4d6d;
+  --color-accent-blue: #0088B2;
+  --color-accent-purple: #9333ea;
+  --color-accent-orange: #FF6B35;
+  --color-accent-pink: #ec4899;
+
+  --backdrop-blur-xs: 2px;
+
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-slate-100 font-sans overflow-x-hidden;
+    background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 50%, #1a0f2e 100%);
+  }
+}
+
+.glass-card {
+  @apply backdrop-blur-md border shadow-xl;
+  background: linear-gradient(135deg, rgba(255, 183, 77, 0.1) 0%, rgba(0, 136, 178, 0.08) 100%);
+  border: 1px solid rgba(255, 183, 77, 0.2);
+  box-shadow: 0 8px 32px rgba(255, 153, 51, 0.1);
+}
+
+.glass-header {
+  @apply backdrop-blur-md border-b;
+  background: linear-gradient(135deg, rgba(26, 15, 46, 0.9) 0%, rgba(45, 27, 78, 0.85) 100%);
+  border-bottom: 2px solid rgba(255, 183, 77, 0.3);
+  box-shadow: 0 4px 20px rgba(255, 153, 51, 0.15);
+}
+
+/* Decorative Pattern */
+.desi-pattern {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 183, 77, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 136, 178, 0.15) 0%, transparent 50%);
+}
+
+/* Rangoli dots pattern */
+.rangoli-dots {
+  background-image: radial-gradient(circle, rgba(255, 183, 77, 0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom Scrollbar - Warm themed */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a0f2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF9933 0%, #FFB84D 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFB84D 0%, #FF9933 100%);
+}
+
+/* Decorative border utility */
+.desi-border {
+  border: 2px solid transparent;
+  background: linear-gradient(#1a0f2e, #1a0f2e) padding-box,
+    linear-gradient(135deg, #FF9933, #FFB84D, #0088B2) border-box;
+}
+
+/* Warm glow effect */
+.warm-glow {
+  box-shadow:
+    0 0 20px rgba(255, 183, 77, 0.2),
+    0 0 40px rgba(255, 153, 51, 0.1);
+}
