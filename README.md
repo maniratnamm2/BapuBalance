@@ -53,7 +53,7 @@ Project Preview
 
 1.  Clone the repository:
     ```bash
-[    git clone https://github.com/maniratnamm2/BapuBalance.git
+    git clone https://github.com/maniratnamm2/BapuBalance.git
     cd project
     ```
 
