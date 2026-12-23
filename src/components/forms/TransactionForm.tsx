@@ -10,18 +10,22 @@ const TransactionForm: React.FC = () => {
     const [category, setCategory] = useState('');
     const [description, setDescription] = useState('');
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+    const [error, setError] = useState<string | null>(null);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!amount || !category) return;
+        if (!amount || !category || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+            setError('Enter a valid amount and category.');
+            return;
+        }
 
-        addTransaction({
-            type,
-            amount: parseFloat(amount),
-            category,
-            description,
-            date,
-        });
+        setError(null);
+        try {
+            await addTransaction({ type, amount: Number(amount), category, description, date });
+        } catch (submitError) {
+            setError(submitError instanceof Error ? submitError.message : 'Could not save transaction.');
+            return;
+        }
 
         // Reset form
         setAmount('');
@@ -38,6 +42,7 @@ const TransactionForm: React.FC = () => {
                 {type === 'expense' ? <MinusCircle className="text-accent-red" /> : <PlusCircle className="text-accent-green" />}
                 Add Transaction
             </h3>
+            {error && <p role="alert" className="mb-3 text-sm text-ruby">{error}</p>}
 
             <div className="flex bg-slate-800/50 p-1 rounded-lg mb-4">
                 <button
@@ -62,6 +67,8 @@ const TransactionForm: React.FC = () => {
                         <label className="block text-xs text-slate-400 mb-1">Amount</label>
                         <input
                             type="number"
+                            min="0.01"
+                            step="0.01"
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
                             className="w-full bg-slate-900/50 border border-white/10 rounded-lg px-3 py-2 text-white outline-none focus:border-accent-blue transition-colors"

@@ -5,6 +5,16 @@ import { LogOut, Settings } from 'lucide-react';
 const Header: React.FC = () => {
     const { currentUser, logout } = useAuth();
     const [showDropdown, setShowDropdown] = useState(false);
+    const [logoutError, setLogoutError] = useState<string | null>(null);
+
+    const handleLogout = async () => {
+        setLogoutError(null);
+        try {
+            await logout();
+        } catch (error) {
+            setLogoutError(error instanceof Error ? error.message : 'Sign out failed');
+        }
+    };
 
     const getInitials = (name: string | null) => {
         if (!name) return '??';
@@ -25,14 +35,14 @@ const Header: React.FC = () => {
                             <img
                                 className="h-10 w-auto animate-fade-in relative z-10"
                                 src="/logo.png"
-                                alt="BapuBalance Logo"
+                                alt="Baapu Balance Logo"
                             />
                         </div>
                         <span
                             className="font-display font-black text-2xl tracking-tighter bg-gradient-to-r from-marigold via-saffron to-gold bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(255,184,77,0.3)] hover:drop-shadow-[0_2px_15px_rgba(255,184,77,0.5)] transition-all duration-500 cursor-default select-none"
                             style={{ animationDelay: '0.1s' }}
                         >
-                            BapuBalance
+                            Baapu Balance
                         </span>
                     </div>
 
@@ -42,13 +52,9 @@ const Header: React.FC = () => {
                             className="h-10 w-10 rounded-full bg-gradient-to-tr from-saffron via-marigold to-peacock p-[2px] cursor-pointer hover:scale-105 transition-transform shadow-lg shadow-saffron/20 group"
                             onClick={() => setShowDropdown(!showDropdown)}
                         >
-                            {currentUser?.photoURL ? (
-                                <img src={currentUser.photoURL} alt="Profile" className="h-full w-full rounded-full object-cover" />
-                            ) : (
-                                <div className="h-full w-full rounded-full bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center text-xs font-bold text-marigold">
-                                    {getInitials(currentUser?.displayName || null)}
-                                </div>
-                            )}
+                            <div className="h-full w-full rounded-full bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center text-xs font-bold text-marigold">
+                                {getInitials(currentUser?.name || null)}
+                            </div>
                         </div>
 
                         {/* Dropdown Menu */}
@@ -57,7 +63,7 @@ const Header: React.FC = () => {
                                 <div className="fixed inset-0 z-10" onClick={() => setShowDropdown(false)}></div>
                                 <div className="absolute right-0 top-14 w-64 glass-card rounded-2xl border-white/10 p-2 z-20 animate-slide-up">
                                     <div className="p-3 border-b border-white/5 mb-2">
-                                        <p className="text-sm font-bold text-white truncate">{currentUser?.displayName}</p>
+                                        <p className="text-sm font-bold text-white truncate">{currentUser?.name}</p>
                                         <p className="text-xs text-slate-400 truncate">{currentUser?.email}</p>
                                     </div>
                                     <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-slate-300 hover:bg-white/5 rounded-xl transition-colors">
@@ -65,12 +71,13 @@ const Header: React.FC = () => {
                                         Settings
                                     </button>
                                     <button
-                                        onClick={() => logout()}
+                                        onClick={() => void handleLogout()}
                                         className="w-full flex items-center gap-3 px-3 py-2 text-sm text-ruby hover:bg-ruby/5 rounded-xl transition-colors mt-1"
                                     >
                                         <LogOut className="w-4 h-4" />
                                         Sign out
                                     </button>
+                                    {logoutError && <p role="alert" className="px-3 py-2 text-xs text-ruby">{logoutError}</p>}
                                 </div>
                             </>
                         )}

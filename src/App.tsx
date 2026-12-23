@@ -1,7 +1,12 @@
 import { useMemo } from 'react';
-import { TransactionProvider, useTransactions } from './context/TransactionContext';
-import { AuthProvider } from './context/AuthContext';
+import { useEffect } from 'react';
+import { Provider, useDispatch } from 'react-redux';
+import { useTransactions } from './context/TransactionContext';
 import { useAuth } from './hooks/useAuth';
+import { clearTransactions, fetchTransactions } from './store/transactionSlice';
+import { restoreSession } from './store/authSlice';
+import { store } from './store/store';
+import type { AppDispatch } from './store/store';
 import Header from './components/Header';
 import AuthPage from './pages/AuthPage';
 import MetricCard from './components/MetricCard';
@@ -15,8 +20,21 @@ import TransactionList from './components/TransactionList';
 import { Wallet, TrendingUp, TrendingDown, PiggyBank, AlertTriangle, Loader2 } from 'lucide-react';
 
 const Dashboard = () => {
-  const { transactions, subscriptions } = useTransactions();
+  const { transactions, subscriptions, error: transactionError } = useTransactions();
   const { currentUser, loading } = useAuth();
+  const dispatch = useDispatch<AppDispatch>();
+
+  useEffect(() => {
+    void dispatch(restoreSession());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (currentUser) {
+      void dispatch(fetchTransactions());
+    } else {
+      dispatch(clearTransactions());
+    }
+  }, [currentUser, dispatch]);
 
   const metrics = useMemo(() => {
     const now = new Date();
@@ -109,6 +127,11 @@ const Dashboard = () => {
       <Header />
 
       <main className="pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
+        {transactionError && (
+          <div role="alert" className="rounded-xl border border-ruby/30 bg-ruby/10 px-4 py-3 text-sm text-ruby">
+            {transactionError}
+          </div>
+        )}
 
         {/* Top Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -194,11 +217,9 @@ const Dashboard = () => {
 
 function App() {
   return (
-    <AuthProvider>
-      <TransactionProvider>
+    <Provider store={store}>
         <Dashboard />
-      </TransactionProvider>
-    </AuthProvider>
+    </Provider>
   );
 }
 

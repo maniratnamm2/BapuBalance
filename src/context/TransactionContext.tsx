@@ -1,83 +1,25 @@
-import React, { createContext, useContext } from 'react';
-import type { ReactNode } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage';
+import { useDispatch, useSelector } from 'react-redux';
+import { addSubscription, createTransaction, deleteSubscription, fetchTransactions, removeTransaction, updateTransaction } from '../store/transactionSlice';
+import type { AppDispatch, RootState } from '../store/store';
+import type { Subscription, Transaction } from '../types/transaction';
 
-export type TransactionType = 'income' | 'expense';
-
-export interface Transaction {
-    id: string;
-    date: string;
-    amount: number;
-    category: string;
-    description?: string;
-    type: TransactionType;
-}
-
-export interface Subscription {
-    id: string;
-    name: string;
-    amount: number;
-    billingCycle: 'monthly' | 'yearly';
-    nextBillingDate: string;
-    logo?: string; // Optional URL or icon name
-}
-
-interface TransactionContextType {
-    transactions: Transaction[];
-    subscriptions: Subscription[];
-    addTransaction: (transaction: Omit<Transaction, 'id'>) => void;
-    deleteTransaction: (id: string) => void;
-    addSubscription: (subscription: Omit<Subscription, 'id'>) => void;
-    deleteSubscription: (id: string) => void;
-    currency: string;
-}
-
-const TransactionContext = createContext<TransactionContextType | undefined>(undefined);
-
-export const TransactionProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [transactions, setTransactions] = useLocalStorage<Transaction[]>('bapu_transactions', []);
-    const [subscriptions, setSubscriptions] = useLocalStorage<Subscription[]>('bapu_subscriptions', []);
-    const currency = '₹';
-
-    const addTransaction = (t: Omit<Transaction, 'id'>) => {
-        const newTransaction = { ...t, id: crypto.randomUUID() };
-        setTransactions((prev) => [...prev, newTransaction]);
-    };
-
-    const deleteTransaction = (id: string) => {
-        setTransactions((prev) => prev.filter((t) => t.id !== id));
-    };
-
-    const addSubscription = (s: Omit<Subscription, 'id'>) => {
-        const newSub = { ...s, id: crypto.randomUUID() };
-        setSubscriptions((prev) => [...prev, newSub]);
-    };
-
-    const deleteSubscription = (id: string) => {
-        setSubscriptions((prev) => prev.filter((s) => s.id !== id));
-    };
-
-    return (
-        <TransactionContext.Provider
-            value={{
-                transactions,
-                subscriptions,
-                addTransaction,
-                deleteTransaction,
-                addSubscription,
-                deleteSubscription,
-                currency,
-            }}
-        >
-            {children}
-        </TransactionContext.Provider>
-    );
-};
+export type { Subscription, Transaction, TransactionType } from '../types/transaction';
 
 export const useTransactions = () => {
-    const context = useContext(TransactionContext);
-    if (!context) {
-        throw new Error('useTransactions must be used within a TransactionProvider');
-    }
-    return context;
+    const dispatch = useDispatch<AppDispatch>();
+    const { transactions, subscriptions, loading, error } = useSelector((state: RootState) => state.transactions);
+
+    return {
+        transactions,
+        subscriptions,
+        loading,
+        error,
+        currency: '₹',
+        fetchTransactions: () => dispatch(fetchTransactions()),
+        addTransaction: (transaction: Omit<Transaction, 'id'>) => dispatch(createTransaction(transaction)).unwrap(),
+        updateTransaction: (transaction: Transaction) => dispatch(updateTransaction(transaction)).unwrap(),
+        deleteTransaction: (id: string) => dispatch(removeTransaction(id)),
+        addSubscription: (subscription: Omit<Subscription, 'id'>) => dispatch(addSubscription(subscription)),
+        deleteSubscription: (id: string) => dispatch(deleteSubscription(id)),
+    };
 };

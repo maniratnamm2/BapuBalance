@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 
 const AuthPage: React.FC = () => {
-    const { loginWithEmail, signUpWithEmail } = useAuth();
+    const { loginWithEmail, signUpWithEmail, error: authError } = useAuth();
     const [isLogin, setIsLogin] = useState(true);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -11,6 +11,7 @@ const AuthPage: React.FC = () => {
     const [loading, setLoading] = useState(false);
 
     const [error, setError] = useState<string | null>(null);
+    const displayError = error ?? authError;
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -22,9 +23,9 @@ const AuthPage: React.FC = () => {
             } else {
                 await signUpWithEmail(email, password, name);
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error("Auth error:", error);
-            setError(error.message || "An unexpected error occurred. Please try again.");
+            setError(error instanceof Error ? error.message : "An unexpected error occurred. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -43,10 +44,10 @@ const AuthPage: React.FC = () => {
                     <div className="flex items-center gap-3 animate-fade-in">
                         <div className="h-8 w-8 relative">
                             <div className="absolute inset-0 bg-marigold opacity-20 blur-lg rounded-full animate-pulse" />
-                            <img src="/logo.png" alt="BapuBalance" className="h-8 w-auto relative z-10" />
+                            <img src="/logo.png" alt="Baapu Balance" className="h-8 w-auto relative z-10" />
                         </div>
                         <span className="font-display font-black text-xl text-transparent bg-clip-text bg-gradient-to-r from-marigold via-saffron to-gold tracking-tighter drop-shadow-[0_2px_10px_rgba(255,184,77,0.2)]">
-                            BapuBalance
+                            Baapu Balance
                         </span>
                     </div>
 
@@ -62,9 +63,9 @@ const AuthPage: React.FC = () => {
                     </div>
 
                     <div className="space-y-6 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-                        {error && (
+                        {displayError && (
                             <div className="bg-ruby/10 border border-ruby/30 text-ruby text-sm px-4 py-3 rounded-xl animate-shake">
-                                {error}
+                                {displayError}
                             </div>
                         )}
 
@@ -100,6 +101,8 @@ const AuthPage: React.FC = () => {
                                     placeholder="••••••••"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
+                                    minLength={10}
+                                    maxLength={72}
                                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-slate-600 outline-none focus:border-marigold/50 focus:ring-4 focus:ring-marigold/5 transition-all"
                                     required
                                 />
