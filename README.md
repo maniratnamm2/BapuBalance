@@ -53,8 +53,8 @@ Project Preview
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/yourusername/ammoammay.git
-    cd ammoammay
+[    git clone https://github.com/maniratnamm2/BapuBalance.git
+    cd project
     ```
 
 2.  Install dependencies:
